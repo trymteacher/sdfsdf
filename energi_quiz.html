@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz om Energi</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f8ff; text-align: center; padding: 20px; }
+        .quiz-box { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .question { font-size: 20px; margin-bottom: 15px; }
+        .option { display: block; margin: 10px 0; }
+        button { padding: 10px 20px; font-size: 16px; margin-top: 10px; }
+        #feedback { margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="quiz-box">
+        <div id="quiz"></div>
+        <div id="feedback"></div>
+        <button onclick="nextQuestion()" id="nextBtn" style="display:none">Neste spørsmål</button>
+    </div>
+    <script>
+        const questions = [{'question': 'Hva sier loven om energibevaring?', 'options': ['Energi kan forsvinne hvis vi bruker den', 'Energi kan bare oppstå i elektriske apparater', 'Energi kan ikke oppstå eller forsvinne, bare endre form', 'Energi kan bare brukes én gang'], 'correct': 2}, {'question': 'Hva er et vanlig eksempel på energitap?', 'options': ['Lys fra en lyspære', 'Varme fra en lampe', 'Elektrisk strøm i en ledning', 'Bevegelse i en motor'], 'correct': 1}, {'question': 'Hva er energikvalitet?', 'options': ['Hvor mye energi som finnes i sola', 'Hvor lett en energiform kan brukes til noe nyttig', 'Hvor varmt noe er', 'Hvor mye strøm et apparat bruker'], 'correct': 1}, {'question': 'Hvilken energiform har høy energikvalitet?', 'options': ['Varmeenergi', 'Kjemisk energi', 'Elektrisk energi', 'Lydenergi'], 'correct': 2}, {'question': 'Hva er en fornybar energikilde?', 'options': ['Olje', 'Kull', 'Sol', 'Gass'], 'correct': 2}, {'question': 'Hva skjer med energikvaliteten når vi bruker energi?', 'options': ['Den øker', 'Den forblir den samme', 'Den går over til høyere kvalitet', 'Den synker'], 'correct': 3}];
+        let current = 0;
+
+        function showQuestion() {
+            const q = questions[current];
+            let html = `<div class='question'>${q.question}</div>`;
+            q.options.forEach((opt, i) => {
+                html += `<label class='option'><input type='radio' name='option' value='${i}'> ${opt}</label>`;
+            });
+            html += `<button onclick='checkAnswer()'>Sjekk svar</button>`;
+            document.getElementById("quiz").innerHTML = html;
+            document.getElementById("feedback").innerText = "";
+            document.getElementById("nextBtn").style.display = "none";
+        }
+
+        function checkAnswer() {
+            const selected = document.querySelector('input[name="option"]:checked');
+            if (!selected) return;
+            const answer = parseInt(selected.value);
+            const correct = questions[current].correct;
+            if (answer === correct) {
+                document.getElementById("feedback").innerText = "Riktig!";
+                document.getElementById("nextBtn").style.display = "inline-block";
+            } else {
+                document.getElementById("feedback").innerText = `Feil. Riktig svar er: ${questions[current].options[correct]}`;
+            }
+        }
+
+        function nextQuestion() {
+            current++;
+            if (current < questions.length) {
+                showQuestion();
+            } else {
+                document.getElementById("quiz").innerHTML = "<h2>Du har fullført quizen!</h2>";
+                document.getElementById("nextBtn").style.display = "none";
+                document.getElementById("feedback").innerText = "Bra jobbet!";
+            }
+        }
+
+        showQuestion();
+    </script>
+</body>
+</html>
